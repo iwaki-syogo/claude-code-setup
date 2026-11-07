@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs videokit with a Python environment that has numpy.
+# Default: the HyperFrames TTS venv. Override with VK_PYTHON; falls back to python3.
+py="${VK_PYTHON:-$HOME/.hyperframes/tts-venv/bin/python}"
+[ -x "$py" ] || py=python3
+exec "$py" -I "$(dirname "$0")/videokit.py" "$@"

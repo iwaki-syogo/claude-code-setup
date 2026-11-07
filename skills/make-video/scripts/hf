@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the HyperFrames CLI from the newest installed plugin version.
+root="$HOME/.claude/plugins/cache/hyperframes/hyperframes"
+version=$(ls "$root" | sort -V | tail -1)
+[ -n "$version" ] || { echo "HyperFrames plugin not found under $root" >&2; exit 2; }
+exec node "$root/$version/skills/hyperframes/scripts/plugin-cli.mjs" "$@"

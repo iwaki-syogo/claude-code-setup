@@ -1,0 +1,28 @@
+# Agent to= desc=実物の画面・ロゴ・字体・曲の準備 summary=
+
+You prepare assets for a short Japanese anime (no voices; music + sound effects) that opens a hackathon demo video for the web app Otodoke (a parcel calendar: users set up mail forwarding once; Claude reads order/shipping mails; the app shows which days you must be home). Read `~/videos/otodoke-intro-handdrawn/BIBLE.md` first (Japanese; sections 0, 4, 6 matter most). Project root (P) = `~/videos/otodoke-intro-handdrawn/`. Write only inside P.
+
+## Tasks
+A) Real app screens → `P/assets/ui/`
+ 1. COPY (never move or modify) all PNGs from `~/videos/otodoke-demo/raw/stills/` into `P/assets/ui/`. That folder belongs to another active session: read-only, touch nothing else there. Also read its `raw/shotlog.md` to know what each still shows, and summarize in `P/assets/ui/README.md`.
+ 2. Capture the public, logged-out top page of `https://<otodoke-public-url>` at iPhone size: 390×844 CSS px at device scale 3 (→ 1170×2532 PNG), hide scrollbars. Use Google Chrome strictly headless (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --headless=new ...`) with a brand-new temporary `--user-data-dir` inside P/tmp (never the user's real Chrome profile; delete the temp profile afterwards). No visible windows. Do not log in, do not click buttons that submit anything, do not fill forms. Save `P/assets/ui/landing.png` (first screen) and, if the page is longer, `landing_full.png`. The catchphrase 「荷物に、予定を合わせない。」 is expected on that page — report exactly what text the first screen shows.
+B) Logo → `P/assets/logo/`
+ 1. Rasterize `<otodoke-repo>/src/app/icon.svg` (read-only) to a transparent `icon_1024.png` (1024×1024); verify by viewing it.
+ 2. Find how the brand name "Otodoke" is typeset in the app: read `src/app/layout.tsx` and related component files under `<otodoke-repo>/src/` that render the logo/brand (read specific files only; do NOT grep recursively from the repo root, because env files would be read — if you must search, restrict to `src/` and use `--include='*.tsx' --include='*.ts' --include='*.css'`). Report the font family and color, and crop a sample of how the logo+name appear on the landing page screenshot into `P/assets/logo/brand_sample.png`.
+C) Fonts → `P/assets/fonts/`
+ Download OFL-licensed Japanese fonts usable by Pillow: Noto Serif JP and Noto Sans JP (TTF or OTF; variable fonts are fine if Pillow can select weights — otherwise get static weights), from the official Google Fonts GitHub repository (https://github.com/google/fonts, `ofl/notoserifjp`, `ofl/notosansjp`) or the official notofonts releases. Also save each OFL license text. Verify with Pillow (use `P/.venv/bin/python`) by rendering 「荷物に、予定を合わせない。」 and "Otodoke" in a few weights → `P/review/prep/font_test.png`, and look at it.
+D) Music candidates → `P/audio/`
+ Use the user's video skill tools. Read `~/.claude/skills/make-video/SKILL.md` and `~/.claude/skills/make-video/references/music.md` first and follow their licensing rules (Mixkit Stock Music Free License only; no Pixabay music, no HeyGen, nothing paid). Tools: `~/.claude/skills/make-video/scripts/vk music-search [--tag ...] [--genre ...] [--pages N] [--local]` and `vk music-fetch <id>`.
+ Find 4–6 instrumental candidates that suit a nostalgic, emotional Japanese-animation short: gentle piano and/or strings/orchestral, warm, a quiet beginning and an uplifting build (think cinematic/emotional/inspiring/piano/ambient tags). Fetch the best 3–5. For each fetched track: duration, BPM, integrated loudness, an energy-over-time plot (RMS per 0.5 s, use numpy + Pillow with `P/.venv/bin/python`) saved as PNG under `P/audio/analysis/`, and the times of its quiet sections, its main build and its climax.
+ Then write `P/audio/music-plan.md`: how to fit the 80-second timeline in BIBLE §4 — quiet 0–11 s, melancholy 11–27 s, hush 27–35 s, build and burst 35–44 s with the peak at 41.5 s (door flung open), joyful 44–60 s, warm 60–71 s, resolve 71–80 s with a clean ending at 80.0 s. Propose a primary plan (one track, with exact source in/out points and any internal cut or crossfade) and a fallback (two tracks crossfaded), with reasons. You cannot hear audio either, so base it on measurements and metadata and say so. Do not create the final mix.
+E) Sound-effect plan → `P/audio/sfx-plan.md`
+ List the bundled SFX of the HyperFrames plugin (look under `~/.claude/plugins/cache/hyperframes/` for `media-use/audio/assets/sfx/` and its CREDITS) and map every sound in the BIBLE §4 "音" column to either a bundled file (with license note) or "synthesize in code" with a one-line recipe (e.g. intercom ピンポーン = two decaying sine tones ~ E6 then C6; clock tick = short filtered click at 1 Hz; rain = filtered noise with random drops; cicadas = AM-modulated band noise ~4–6 kHz; train = periodic low thumps "がたんごとん"; small metal footsteps; sliding door rattle "ガラッ"; robot beeps; mechanical whirr/creak; wing flaps; paper rustle; box placed). Do not synthesize yet.
+
+## Rules
+- Network: GET only (the Otodoke landing page, Mixkit via the vk tools, font files). No logins, no form submissions, no paid APIs, no uploads.
+- Do not run `ps` or `pgrep -fl` (command-line arguments can contain secrets); refer to processes by pid only. No recursive grep in home or repo roots.
+- No files on the Desktop. Do not spawn subagents. Keep temporary files under `P/tmp/` and clean the Chrome temp profile.
+- Time budget: about 45 minutes.
+
+## Return (concise)
+Paths of everything created; what the landing page's first screen shows; the brand font/color; the chosen music candidates with ids, titles, artists, durations, BPM and license; the primary and fallback music plans in a few lines; any problems.

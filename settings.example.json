@@ -1,0 +1,197 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__playwright__*",
+      "Edit(~/.claude/tasks/**)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf .)",
+      "Bash(sudo rm -rf *)",
+      "Bash(chmod 777 *)",
+      "Bash(npm publish*)",
+      "Bash(yarn publish*)",
+      "Bash(pnpm publish*)",
+      "Bash(bun publish*)",
+      "Bash(dd if=*)",
+      "Bash(mkfs*)",
+      "Bash(cat *.env)",
+      "Bash(cat *.env.*)",
+      "Bash(cat *.p8)",
+      "Bash(cat *AuthKey*)",
+      "Bash(less *.env)",
+      "Bash(head *.env)",
+      "Bash(tail *.env)",
+      "Bash(base64 *.env)",
+      "Bash(base64 *.p8)",
+      "Bash(source *.env)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "mcp__browser__read_page|mcp__browser__navigate|mcp__browser__screenshot|mcp__browser__cba_invoke|mcp__browser__select_option",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/browser-danger-tracker.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|Grep|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/secret-guard.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/desktop-guard.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/tool-install-audit.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/rotation-preflight.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/recursive-search-env-guard.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__browser__click|mcp__browser__key|mcp__browser__type|mcp__browser__monaco_set_value|mcp__browser__paste_secret|mcp__browser__upload_file|mcp__browser__cba_invoke|mcp__browser__select_option",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/browser-action-guard.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__browser__cba_invoke|mcp__browser__set_device|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/cba-focus-guard.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/screen-takeover-guard.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/main-agent-code-edit-guard.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/session-end-close-terminal.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/ide-lock-cleanup.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/context-preflight.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/iterm-grid-register.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/scripts/codex-sync-check.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I ~/.claude/hooks/japanese-reply-guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}

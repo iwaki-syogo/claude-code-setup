@@ -1,0 +1,7 @@
+node_modules/
+.env
+/tmp/claude-video
+*.mp4
+dist/
+.orchestra/
+.claude/

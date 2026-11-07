@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.user.aivis-engine</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__HOME__/.hyperframes/aivis-engine/macOS-arm64/run</string>
+		<string>--host</string>
+		<string>127.0.0.1</string>
+		<string>--port</string>
+		<string>10101</string>
+		<string>--no-use_gpu</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>__HOME__/.hyperframes/aivis-engine/macOS-arm64</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>60</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>StandardOutPath</key>
+	<string>__HOME__/.hyperframes/aivis-engine/engine.log</string>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/.hyperframes/aivis-engine/engine.log</string>
+</dict>
+</plist>

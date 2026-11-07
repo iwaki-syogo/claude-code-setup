@@ -1,0 +1,3 @@
+# SendMessage to=<agent-id> desc= summary=小窓 v2 と椿の直しを差し替える合図
+
+promote. The seasons sheet looks right (one tree all year; spring reads as cherry branches; dissolves don't morph). No S03/S04/S06b/close-up render is running right now (I checked: all renders had finished and no agent is rendering the genkan sets). Run `./.venv/bin/python tools/bg_window_cherry.py --promote`, then verify: (a) the changed-files list matches your dry run, (b) window_spring_v2.png is gone, (c) a fresh S03-framing composite at 1× from the LIVE cache shows the v2 spring window and the full camellia (save it as review/window_promoted_check.png). Report as soon as it's done — two other agents are waiting to re-render S03/S04/S06b and S05a/S05b/S06a/S08c from the new cache.
