@@ -129,6 +129,8 @@ YouTube や S3 から動画をダウンロードします。
 cd ~/.claude/skills/video && pnpm install && pnpm build
 ```
 
+依存を更新した後も同じ手順で組み立て直します。利用者に見える変化（エラーの中身・受け付ける値の範囲）は `CHANGELOG.md` にあります。
+
 CLI は「サブコマンド ＋ JSON 1 つ」で呼びます。結果は stdout に 1 行の JSON で返ります。
 
 ```bash
