@@ -38,7 +38,11 @@
 
 ### 戻し方
 
-この変更のコミットを `git revert` で戻し、上と同じく `pnpm install && pnpm build` を実行してください。戻すと zod 3 に戻り、警告 GHSA-mrhx-c7xc-m3w5 の対象に戻ります。
+zod 3 に戻すときは、**依存を変えたコミット `73962b528546cdb250e9aab19780a9955a43111a`**（`package.json` と `pnpm-lock.yaml` の zod を変えた物）を `git revert` で打ち消してください。
+
+- この変更記録を足したコミットは説明の文だけです。それだけを打ち消しても、依存は zod 4 のまま戻りません。
+- 依存を戻した後も、利用者の手元の `dist/` は古いままです。上と同じく `cd ~/.claude/skills/video && pnpm install && pnpm build` で組み立て直してください。
+- 戻すと、警告 GHSA-mrhx-c7xc-m3w5 の対象に戻ります。
 
 ---
 
@@ -48,4 +52,4 @@
 - **Unchanged**: the error envelope (`{"status":"error","error":"..."}` on stderr, exit code 1), the fact that `error` is a JSON-encoded list of issues, this skill's own messages, and the accepted ranges of normal values.
 - **Changed**: the shape and default wording of zod's issues inside `error` (e.g. `Required` → `Invalid input: expected string, received undefined`; `invalid_type` issues usually no longer carry a `received` field; `invalid_enum_value` → `invalid_value`; `too_big` gains an `origin` field). `understand.maxFrames` now rejects integers beyond the safe-integer range, and `extract-frames.every` now rejects infinity.
 - **Action**: rebuild (`pnpm install && pnpm build` in the skill folder). Update any caller that parses zod's issue text or fields.
-- **Rollback**: `git revert` the commit and rebuild. This brings the advisory back.
+- **Rollback**: to go back to zod 3, `git revert` the dependency commit `73962b528546cdb250e9aab19780a9955a43111a` (the one that changes zod in `package.json` and `pnpm-lock.yaml`). Reverting only the commit that added this changelog does not change the dependency. After reverting the dependency commit, rebuild (`pnpm install && pnpm build` in the skill folder), because the existing `dist/` stays as it was. This brings the advisory back.
